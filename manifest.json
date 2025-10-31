@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Shopie – AI Shopping Summary",
+  "version": "0.1.0",
+  "description": "On-page AI Smart Summaries for product pages using Chrome's built-in AI (Gemini Nano).",
+  "action": { "default_popup": "popup.html", "default_title": "Shopie" },
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "sw.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["ui.js", "scrape.js", "ai/summarize.js", "ai/promptSmartSummary.js", "content.js"],
+      "css": ["styles/panel.css"],
+      "run_at": "document_end",
+      "world": "MAIN"
+    }
+  ],
+  "options_page": "options.html",
+
+  /* If you later enroll in Early Preview / Origin Trials for Writer/Rewriter/Proofreader,
+     put the tokens here:
+  "origin_trial_tokens": [
+    "TOKEN_REWRITER_WRITER",
+    "TOKEN_PROOFREADER"
+  ] */
+  "web_accessible_resources": [
+    { "resources": ["styles/panel.css"], "matches": ["<all_urls>"] }
+  ]
+}
+
